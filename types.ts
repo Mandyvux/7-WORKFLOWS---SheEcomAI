@@ -11,6 +11,8 @@ export interface WorkflowDetail {
   tools: string[]; // e.g. ["n8n", "OpenAI", "Sheets"]
   logic: string[]; // Detailed logic steps for flowchart
   proTip: string;
+  exampleInput: string; // New: Real world example input
+  exampleOutput: string; // New: Real world example output
 }
 
 export interface Workflow {

@@ -156,13 +156,15 @@ export const WORKFLOWS: Workflow[] = [
       difficulty: "Intermediate",
       tools: ["n8n", "SerpAPI", "OpenAI", "Google Sheets"],
       logic: [
-        "Bước 1: Cron Node kích hoạt workflow khi bạn đang ngủ.",
-        "Bước 2: HTTP Request gọi API (SerpAPI) để lấy 20 từ khóa trend nhất.",
-        "Bước 3: AI lọc bỏ từ khóa rác, chọn 5 từ khóa có Volume cao, Cạnh tranh thấp.",
-        "Bước 4: AI đóng vai SEO Expert, viết dàn ý (Title, H2, H3, Meta Description).",
-        "Bước 5: Lưu kết quả vào Google Sheets để team Content triển khai."
+        "1. Cron Node: Kích hoạt lúc 2:00 AM.",
+        "2. HTTP Request: Gọi API lấy 20 từ khóa gợi ý từ Google.",
+        "3. AI Filter: Lọc bỏ từ khóa rác, chọn 5 từ volume cao.",
+        "4. AI Generator: Viết dàn ý (Title, H2, Meta).",
+        "5. Google Sheets: Thêm dòng mới vào file 'Content Plan'."
       ],
-      proTip: "Hãy dùng tham số 'gl=vn' trong API để lấy kết quả chính xác tại Việt Nam. Yêu cầu AI chấm điểm từ khóa trên thang 1-10 để dễ lọc."
+      proTip: "Hãy dùng tham số 'gl=vn' trong API để lấy kết quả chính xác tại Việt Nam. Yêu cầu AI chấm điểm từ khóa trên thang 1-10 để dễ lọc.",
+      exampleInput: "Seed Keyword: 'thời trang công sở'",
+      exampleOutput: "1. Xu hướng thời trang công sở 2025 (Vol: 5000)\n2. Cách phối đồ công sở cho người béo (Vol: 3200)\nStatus: Ready to Write"
     },
     jsonTemplate: createN8nJson("SheEcomAI - Keyword Research", ["Cron Trigger", "Search API", "OpenAI Analysis", "OpenAI Brief Gen", "Google Sheets", "Telegram"]),
     imageUrl: "https://images.unsplash.com/photo-1572177812156-58036aae439c?auto=format&fit=crop&w=800&q=80"
@@ -186,13 +188,15 @@ export const WORKFLOWS: Workflow[] = [
       difficulty: "Intermediate",
       tools: ["n8n", "Notion", "OpenAI (GPT-4)"],
       logic: [
-        "Bước 1: Lắng nghe sự kiện cập nhật Database từ Notion.",
-        "Bước 2: Tách dàn ý thành các phần nhỏ (Heading 2).",
-        "Bước 3: Dùng Loop (Vòng lặp) để AI viết chi tiết từng đoạn văn.",
-        "Bước 4: Gộp các đoạn văn lại, thêm thẻ HTML (bôi đậm, in nghiêng).",
-        "Bước 5: Đẩy ngược lại vào trang Notion đó."
+        "1. Notion Trigger: Phát hiện page có status 'Write'.",
+        "2. AI Outline Split: Tách dàn ý thành các phần nhỏ.",
+        "3. Loop: Viết chi tiết từng đoạn văn (chunking).",
+        "4. HTML Formatter: Thêm thẻ bôi đậm, in nghiêng.",
+        "5. Notion Update: Đẩy nội dung vào page cũ."
       ],
-      proTip: "Đừng yêu cầu AI viết 1 lèo 2000 từ (nó sẽ bị lặp và sơ sài). Hãy yêu cầu viết từng chương một và ghép lại. Kết quả sẽ sâu sắc hơn nhiều."
+      proTip: "Đừng yêu cầu AI viết 1 lèo 2000 từ. Hãy yêu cầu viết từng chương một và ghép lại. Kết quả sẽ sâu sắc hơn nhiều.",
+      exampleInput: "Title: Cách phối đồ công sở\nH2: Áo sơ mi, Chân váy, Giày cao gót...",
+      exampleOutput: "<h1>Cách phối đồ công sở</h1>\n<p>Áo sơ mi là món đồ không thể thiếu...</p>\n(Total words: 1850)"
     },
     jsonTemplate: createN8nJson("SheEcomAI - Auto Writer", ["Webhook (Notion)", "OpenAI Writer", "If Word Count", "OpenAI Expand", "Notion Update", "Telegram Notify"]),
     imageUrl: "https://images.unsplash.com/photo-1502945015378-0e284ca1a5be?auto=format&fit=crop&w=800&q=80"
@@ -215,13 +219,15 @@ export const WORKFLOWS: Workflow[] = [
       difficulty: "Advanced",
       tools: ["n8n", "WordPress", "DALL-E 3", "RankMath"],
       logic: [
-        "Bước 1: Webhook nhận dữ liệu bài viết (Title, Body, Category).",
-        "Bước 2: Gọi DALL-E 3 tạo ảnh 16:9 dựa trên Title bài viết.",
-        "Bước 3: Upload ảnh lên Media Library của WordPress -> Lấy ID ảnh.",
-        "Bước 4: Tạo Post mới, gắn ID ảnh vào làm Featured Image.",
-        "Bước 5: Update custom fields (metadata) cho plugin SEO."
+        "1. Webhook: Nhận Title, Body, Category.",
+        "2. DALL-E 3: Tạo ảnh 1024x1024 theo Title.",
+        "3. WP Upload: Upload ảnh lên Media Library.",
+        "4. WP Create Post: Tạo bài viết, gắn ID ảnh.",
+        "5. HTTP Request: Update RankMath focus keyword."
       ],
-      proTip: "Hãy dùng node 'HTML Extract' để tự động tạo Mục lục (Table of Contents) từ các thẻ H2 trong bài viết trước khi đăng."
+      proTip: "Hãy dùng node 'HTML Extract' để tự động tạo Mục lục (Table of Contents) từ các thẻ H2 trong bài viết trước khi đăng.",
+      exampleInput: "Post: 'Review Kem Chống Nắng'\nStatus: Approved",
+      exampleOutput: "URL: sheecomai.com/review-kcn\nStatus: Published\nFeatured Image: [Image URL]"
     },
     jsonTemplate: createN8nJson("SheEcomAI - WordPress Publish", ["Webhook", "DALL-E 3 Image", "WordPress Post", "HTTP Request (SEO)"]),
     imageUrl: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80"
@@ -244,13 +250,15 @@ export const WORKFLOWS: Workflow[] = [
       difficulty: "Beginner",
       tools: ["n8n", "Facebook API", "Telegram", "OpenAI"],
       logic: [
-        "Bước 1: WordPress Trigger kích hoạt khi status = publish.",
-        "Bước 2: AI đọc bài viết, tóm tắt 3 ý chính (Key takeaways).",
-        "Bước 3: AI viết 1 status ngắn vui vẻ cho Facebook, 1 bài dài chuyên sâu cho LinkedIn.",
-        "Bước 4: Thực thi đăng bài lên các nền tảng qua API.",
-        "Bước 5: Gửi link vào nhóm chat nội bộ để team vào tương tác (seeding)."
+        "1. WP Trigger: Status chuyển sang 'Publish'.",
+        "2. AI: Tóm tắt 3 ý chính (Key takeaways).",
+        "3. AI: Viết status ngắn (FB), bài dài (LinkedIn).",
+        "4. Facebook Node: Đăng ảnh + Caption.",
+        "5. Telegram Node: Gửi link vào nhóm seeding."
       ],
-      proTip: "Với Facebook, hãy đăng ảnh + caption trước, rồi để link bài viết dưới Comment đầu tiên (n8n làm được việc này) để tránh bị bóp tương tác."
+      proTip: "Với Facebook, hãy đăng ảnh + caption trước, rồi để link bài viết dưới Comment đầu tiên (n8n làm được việc này) để tránh bị bóp tương tác.",
+      exampleInput: "Blog URL: sheecomai.com/seo-tips",
+      exampleOutput: "FB: '🔥 3 Mẹo SEO mới nhất 2025...'\nLinkedIn: 'Deep dive into SEO strategies...'\nTele: 'New post alert!'"
     },
     jsonTemplate: createN8nJson("SheEcomAI - Social Distribute", ["WordPress Trigger", "OpenAI Repurpose", "Facebook API", "Telegram API"]),
     imageUrl: "https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=800&q=80"
@@ -273,13 +281,15 @@ export const WORKFLOWS: Workflow[] = [
       difficulty: "Intermediate",
       tools: ["n8n", "OpenAI", "ElevenLabs (TTS)", "Drive"],
       logic: [
-        "Bước 1: Lấy nội dung text đầu vào.",
-        "Bước 2: Prompt AI: 'Hãy đóng vai Tiktoker triệu view, viết kịch bản 60s gồm: Hook (3s đầu), Thân bài (3 tips), CTA (Kêu gọi hành động)'.",
-        "Bước 3: Gửi text sang ElevenLabs để tạo file MP3 giọng đọc AI truyền cảm.",
-        "Bước 4: Lưu file Script (Doc) và Audio (MP3) vào folder Google Drive.",
-        "Bước 5: Tag Video Editor vào xử lý."
+        "1. Input: Lấy text bài viết mới nhất.",
+        "2. AI Prompt: Viết kịch bản 60s (Hook, Body, CTA).",
+        "3. ElevenLabs: Convert text sang MP3 (Giọng Rachel).",
+        "4. Google Drive: Tạo folder mới, upload Script + Audio.",
+        "5. Slack/Tele: Tag Video Editor vào làm việc."
       ],
-      proTip: "Yêu cầu AI thêm các chỉ dẫn hình ảnh (Visual Cues) vào kịch bản, ví dụ: [Cảnh quay cận mặt], [Chèn meme khóc thét], để Editor dễ làm việc."
+      proTip: "Yêu cầu AI thêm các chỉ dẫn hình ảnh (Visual Cues) vào kịch bản, ví dụ: [Cảnh quay cận mặt], [Chèn meme khóc thét], để Editor dễ làm việc.",
+      exampleInput: "Article: '5 Cách giảm cân tại nhà'",
+      exampleOutput: "Script.doc: 'Hook: Bạn có tin giảm 3kg chỉ nhờ uống nước?...'\nAudio: script_voiceover.mp3"
     },
     jsonTemplate: createN8nJson("SheEcomAI - Video Script", ["Cron Trigger", "OpenAI Script", "HTTP (TTS)", "Google Drive"]),
     imageUrl: "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80"
@@ -303,13 +313,15 @@ export const WORKFLOWS: Workflow[] = [
       difficulty: "Advanced",
       tools: ["n8n", "Google Search Console API", "Telegram"],
       logic: [
-        "Bước 1: Đọc file Sitemap.xml của website để lấy 10 bài mới nhất.",
-        "Bước 2: Dùng Google Search Console API kiểm tra trạng thái từng URL.",
-        "Bước 3: Nếu trạng thái != 'Indexed', gọi API 'Request Indexing'.",
-        "Bước 4: Tổng hợp danh sách các URL bị lỗi (404, 500) gửi về Telegram cho kỹ thuật xử lý.",
-        "Bước 5: Sao lưu dữ liệu về Google Sheet để theo dõi tiến độ."
+        "1. HTTP Request: Đọc sitemap.xml lấy URL.",
+        "2. GSC API: Inspect từng URL.",
+        "3. Filter: Lọc các URL có coverageState != 'Indexed'.",
+        "4. GSC API: Gửi lệnh 'publish' (Request Indexing).",
+        "5. Telegram: Báo cáo 'Đã yêu cầu index 3 link mới'."
       ],
-      proTip: "Google giới hạn số lần Request Indexing mỗi ngày (khoảng 200). Hãy dùng n8n để phân phối, chỉ request những link thực sự quan trọng."
+      proTip: "Google giới hạn số lần Request Indexing mỗi ngày (khoảng 200). Hãy dùng n8n để phân phối, chỉ request những link thực sự quan trọng.",
+      exampleInput: "Sitemap: 50 URLs found",
+      exampleOutput: "Status: 47 Indexed, 3 Not Indexed.\nAction: Requested Indexing for 3 URLs.\nReport Sent."
     },
     jsonTemplate: createN8nJson("SheEcomAI - Index & Backup", ["Cron 48h", "HTTP (Search Console)", "If Not Indexed", "HTTP Request", "Drive Backup"]),
     imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
@@ -333,13 +345,15 @@ export const WORKFLOWS: Workflow[] = [
       difficulty: "Beginner",
       tools: ["n8n", "Gmail/SendGrid", "Google Sheets"],
       logic: [
-        "Bước 1: Khách điền form nhận Ebook trên Landing Page.",
-        "Bước 2: Webhook nhận Email + Tên.",
-        "Bước 3: Gửi Email 1 (Kèm link Drive) ngay lập tức. Tốc độ là vàng!",
-        "Bước 4: Lưu data vào Sheet CRM.",
-        "Bước 5: Dùng node 'Wait' đợi 24h, sau đó gửi Email 2: 'Bạn đã đọc sách chưa? Có phần này hay lắm...'"
+        "1. Webhook: Nhận {email, name} từ Landing Page.",
+        "2. Gmail: Gửi Template 'Quà của bạn đây'.",
+        "3. Sheets: Thêm row: {name, email, date, status='sent'}.",
+        "4. Wait Node: Đợi 24 giờ.",
+        "5. Gmail: Gửi mail 'Bạn đã đọc sách chưa?'."
       ],
-      proTip: "Cá nhân hóa tiêu đề Email bằng tên khách hàng (Ví dụ: 'Mandy ơi, quà của bạn đây') sẽ giúp tỷ lệ mở email tăng vọt."
+      proTip: "Cá nhân hóa tiêu đề Email bằng tên khách hàng (Ví dụ: 'Mandy ơi, quà của bạn đây') sẽ giúp tỷ lệ mở email tăng vọt.",
+      exampleInput: "Email: user@gmail.com\nName: Nguyen Van A",
+      exampleOutput: "Email 1 Sent: 'Chào A, ebook của bạn...'\nRow added to Sheet: 'Nguyen Van A | user@gmail.com'"
     },
     jsonTemplate: createN8nJson("SheEcomAI - Lead Magnet", ["Webhook (Form)", "Gmail Send", "Google Sheets", "Wait 1 Day", "Gmail Followup"]),
     imageUrl: "https://images.unsplash.com/photo-1557200130-472295220a6f?auto=format&fit=crop&w=800&q=80"
