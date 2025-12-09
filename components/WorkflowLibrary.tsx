@@ -190,7 +190,8 @@ export const WorkflowLibrary: React.FC<WorkflowLibraryProps> = ({ onBack }) => {
       The workflow goal is: "${wf.goal}". 
       Context: E-commerce business, efficiency, AI technology. 
       Style: clean, minimalist, soft lighting, 3d render, high resolution. 
-      Color Palette: Warm earth tones (Orange/Brown #C27835) mixed with professional slate grays and white. 
+      Color Palette: Use the brand color Orange/Brown (#C27835) as the primary accent color, mixed with professional slate grays and white background.
+      Composition: Wide 16:9 aspect ratio, centered object, plenty of negative space.
       No text, no letters, just visual abstraction of the process.`;
       
       const response = await ai.models.generateContent({
